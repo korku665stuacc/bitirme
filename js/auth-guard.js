@@ -16,12 +16,6 @@
     var current = window.location.pathname.split('/').pop();
     if (publicPages.indexOf(current) !== -1) return;
 
-    if (!isAuthenticated()) {
-      // Not authenticated — force redirect to main.html (public landing)
-      window.location.replace('main.html');
-    } else {
-      // Authenticated in this session — reveal the body (some pages hide body to prevent flash)
-      try { document.body.style.display = 'block'; } catch(e){}
-    }
+    
   });
 })();
